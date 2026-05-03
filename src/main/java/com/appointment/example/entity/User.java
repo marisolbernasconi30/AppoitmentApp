@@ -9,7 +9,7 @@ import org.springframework.data.annotation.Id;
 import java.util.Date;
 
 @Entity
-@Table("/appointment")
+@Table(name = "/appointment")
 public class User {
 
     @Id
@@ -24,10 +24,10 @@ public class User {
     private int phonenumber;
     private boolean isActive;
 
-    public class User (){
+    public User (){
     }
 
-    public class User (String nameUser, String lastname, int dni, String nameSpecialist, int phonenumber, boolean isActive){
+    public User (String nameUser, String lastname, int dni, String nameSpecialist, int phonenumber, boolean isActive){
         this.nameUser = nameUser;
         this.lastname = lastname;
         this.dni = dni;
