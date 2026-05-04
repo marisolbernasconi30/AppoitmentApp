@@ -21,10 +21,10 @@ public class UserController {
 
     //este es para CREAR EL USUARIO
     @PostMapping("/createUser")
-    public User create(@RequestBody UserDTO userdto){
-        return userService.createUser;
-
-
+    public UserDTO create(@RequestBody UserDTO userDTO){
+        return userService.createUser(userDTO);
     }
+
+
 
 }

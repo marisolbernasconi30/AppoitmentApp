@@ -66,7 +66,8 @@ he same data of the person (name, lastname, DNI, person_appointment
     public String getNameUser(){
         return nameUser;
     }
-    public void setNameUser(){
+
+    public void setNameUser(String nameUser){
         this.nameUser = nameUser;
     }
     public String getLastname() {

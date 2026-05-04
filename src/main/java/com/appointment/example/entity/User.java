@@ -1,19 +1,17 @@
 package com.appointment.example.entity;
 
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Table;
-import org.springframework.data.annotation.Id;
+import jakarta.persistence.*;
+
 
 import java.util.Date;
 
 @Entity
-@Table(name = "/appointment")
+@Table(name = "userAppointment")
 public class User {
 
     @Id
-    @GeneratedValue
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
 
     private Long userId;
     private String nameUser;
@@ -27,7 +25,7 @@ public class User {
     public User (){
     }
 
-    public User (String nameUser, String lastname, int dni, String nameSpecialist, int phonenumber, boolean isActive){
+    public User (String nameUser, String lastname, int dni, String nameSpecialist, Date date, int phonenumber, boolean isActive){
         this.nameUser = nameUser;
         this.lastname = lastname;
         this.dni = dni;
@@ -83,8 +81,8 @@ public class User {
     public String getNameUser(){
         return nameUser;
     }
-    public void setNameUser(){
-        this.nameUser = nameUser;
+    public void setNameUser(String nameUser){
+        this.nameUser = this.nameUser;
     }
     public String getLastname() {
         return lastname;
