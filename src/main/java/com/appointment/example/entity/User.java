@@ -7,7 +7,7 @@ import jakarta.persistence.*;
 import java.util.Date;
 
 @Entity
-@Table(name = "userAppointment")
+@Table(name = "user_appointment")
 public class User {
 
     @Id
@@ -19,20 +19,20 @@ public class User {
     private int dni;
     private String nameSpecialist;
     private Date date;
-    private int phonenumber;
-    private boolean isActive;
+    private Long phonenumber;
+    private boolean isActive = true;
 
     public User (){
     }
 
-    public User (String nameUser, String lastname, int dni, String nameSpecialist, Date date, int phonenumber, boolean isActive){
+    public User (String nameUser, String lastname, int dni, String nameSpecialist, Date date, Long phonenumber){
         this.nameUser = nameUser;
         this.lastname = lastname;
         this.dni = dni;
         this.nameSpecialist = nameSpecialist;
         this.date = date;
         this.phonenumber = phonenumber;
-        this.isActive = isActive;
+        //this.isActive = isActive;
     }
 
     public int getDni() {
@@ -59,11 +59,11 @@ public class User {
         this.date = date;
     }
 
-    public int getPhonenumber() {
+    public Long getPhonenumber() {
         return phonenumber;
     }
 
-    public void setPhonenumber(int phonenumber) {
+    public void setPhonenumber(Long phonenumber) {
         this.phonenumber = phonenumber;
     }
     public boolean isActive() {
@@ -82,7 +82,7 @@ public class User {
         return nameUser;
     }
     public void setNameUser(String nameUser){
-        this.nameUser = this.nameUser;
+        this.nameUser = nameUser;
     }
     public String getLastname() {
         return lastname;

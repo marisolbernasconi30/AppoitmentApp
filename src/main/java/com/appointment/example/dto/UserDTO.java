@@ -15,8 +15,8 @@ he same data of the person (name, lastname, DNI, person_appointment
     private int dni;
     private String nameSpecialist;
     private Date date;
-    private int phonenumber;
-    private boolean isActive;
+    private Long phonenumber;
+    private boolean isActive = true;
 
 
 
@@ -44,11 +44,11 @@ he same data of the person (name, lastname, DNI, person_appointment
         this.date = date;
     }
 
-    public int getPhonenumber() {
+    public Long getPhonenumber() {
         return phonenumber;
     }
 
-    public void setPhonenumber(int phonenumber) {
+    public void setPhonenumber(Long phonenumber) {
         this.phonenumber = phonenumber;
     }
     public boolean isActive() {
