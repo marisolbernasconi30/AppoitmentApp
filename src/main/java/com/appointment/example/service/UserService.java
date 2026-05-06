@@ -17,30 +17,29 @@ public class UserService {
     }
 
     public UserDTO createUser(UserDTO dto){
-
-        User user = new User();
-        
-        user.setNameUser(dto.getNameUser());
-        user.setLastname(dto.getLastname());
+        //recibe un dto y lo tiene que transformar en entity para guardarlo en la base de datos
+        User user = new User(); //creamos una nueva instancia de User
+        user.setNameUser(dto.getNameUser()); //seteamos el nombre del usuario con el valor del dto
+       user.setLastname(dto.getLastname());
         user.setDni(dto.getDni());
         user.setNameSpecialist(dto.getNameSpecialist());
         user.setDate(dto.getDate());
         user.setPhonenumber(dto.getPhonenumber());
         user.setActive(dto.isActive());
 
-        User saved = userRepository.save(user);
+        User savedUser = userRepository.save(user); //guardamos el usuario en la base de datos y obtenemos el usuario guardado con su id generado
 
-        UserDTO response = new UserDTO();
-
-        response.setUserId(saved.getUserId());
-        response.setNameUser(saved.getNameUser());
-        response.setLastname(saved.getLastname());
-        response.setDni(saved.getDni());
-        response.setNameSpecialist(saved.getNameSpecialist());
-        response.setDate(saved.getDate());
-        response.setPhonenumber(saved.getPhonenumber());
-        response.setActive(saved.isActive());
-        return response;
+        //ahora tenemos que transformar el usuario guardado en un dto para devolverlo al controlador
+        UserDTO savedUserDTO = new UserDTO();
+        savedUserDTO.setUserId(savedUser.getUserId());
+        savedUserDTO.setNameUser(savedUser.getNameUser());
+        savedUserDTO.setLastname(savedUser.getLastname());
+        savedUserDTO.setDni(savedUser.getDni());
+        savedUserDTO.setNameSpecialist(savedUser.getNameSpecialist());
+        savedUserDTO.setDate(savedUser.getDate());
+        savedUserDTO.setPhonenumber(savedUser.getPhonenumber());
+        savedUserDTO.setActive(savedUser.isActive());
+        return savedUserDTO; //devolvemos el dto del usuario guardado
     }
 
 
