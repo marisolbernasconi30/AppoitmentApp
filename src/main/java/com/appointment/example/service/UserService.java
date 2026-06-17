@@ -58,22 +58,30 @@ public class UserService {
     }
 
     public User doneCita(Long id) {
-       return userRepository.findByIsCompletedFalse();
+
+         User user = userRepository.findById(id)
+            .orElseThrow(() -> new RuntimeException("Cita no encontrada"));
+
+             user.setActive(false);
+
+        return userRepository.save(user);
     }
 
-    public User update(Long id, User user) {
-         User citaActualizada = new User(); //creamos una nueva instancia de User
-        citaActualizada.setNameUser(user.getNameUser()); //seteamos el nombre del usuario con el valor del dto
-       citaActualizada.setLastname(user.getLastname());
-        citaActualizada.setDni(user.getDni());
-        citaActualizada.setNameSpecialist(user.getNameSpecialist());
-        citaActualizada.setDate(user.getDate());
-        citaActualizada.setPhonenumber(user.getPhonenumber());
-        citaActualizada.setActive(user.isActive());
+   public User update(Long id, User user) {
 
-         
-        return userRepository.save(citaActualizada);
-    }
+    User citaActualizada = userRepository.findById(id)
+            .orElseThrow(() -> new RuntimeException("Cita no encontrada"));
+
+    citaActualizada.setNameUser(user.getNameUser());
+    citaActualizada.setLastname(user.getLastname());
+    citaActualizada.setDni(user.getDni());
+    citaActualizada.setNameSpecialist(user.getNameSpecialist());
+    citaActualizada.setDate(user.getDate());
+    citaActualizada.setPhonenumber(user.getPhonenumber());
+    citaActualizada.setActive(user.isActive());
+
+    return userRepository.save(citaActualizada);
+}
 
 
 }

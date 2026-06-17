@@ -5,7 +5,8 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface UserRepository  extends JpaRepository<User, Long> {
 
-    User findByIsCompletedFalse();
-
-
+    User findByUserId(Long userId);
+    User findByIsActiveTrue();
+    User findByIsActiveFalse();
+  
 }
