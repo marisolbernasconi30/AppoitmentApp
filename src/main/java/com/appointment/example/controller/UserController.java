@@ -4,6 +4,8 @@ import com.appointment.example.dto.UserDTO;
 import com.appointment.example.entity.User;
 import org.springframework.web.bind.annotation.*;
 import com.appointment.example.service.UserService;
+import java.util.List;
+
 
 
 @RestController
@@ -28,25 +30,25 @@ public class UserController {
 //ESTO YA ES NUEVO 
 
  @GetMapping ("/CitasList") //me lista TODAS LAS CITAS ¿TODAS ? O SEA, ACTIVAS E INACTIVAS
- public List<Task> listarCitas(){
+ public List<User> listarCitas(){
      return userService.listar();
  }
 
  // CITAS PENDIENTES 
 
 @GetMapping("/baja")
-    public List<Task> listarCitaBaja(){
-        return userService.listarBaja();
+    public List<User> listarCitaBaja(){
+        return userService.listar();
     }
 
 // Devuelve la lista de tareas NO COMPLETADAS, TAREAS ACTIVAS, TAREAS PENDIENTES A HACER
     @GetMapping("/alta")
-    public List<Task> listarCitaHecha(){
-        return userService.listarCita();
+    public List<User> listarCitaHecha(){
+        return userService.listar();
     }
 
     @GetMapping("/{id}") //ME TRAE LA TAREA POR ID 
-    public Task getCitaById(@PathVariable Long id) {
+    public User getCitaById(@PathVariable Long id) {
         return userService.getCitaById(id);
     }
 
@@ -60,7 +62,7 @@ public class UserController {
 
 
     @PutMapping("/{id}/done") //ESTE ES EL METODO PARA COMPLETAR LA CITA, O SEA, PASARLA DE TRUE A FALSE
-    public Task doneCita(@PathVariable Long id){
+    public User doneCita(@PathVariable Long id){
         return userService.doneCita(id);
     }
 
@@ -68,8 +70,8 @@ public class UserController {
     //puedo editar el contenido de  esa cita // METODO PUT 
 
     @PutMapping("/modificar/{id}")
-    public Task updateCita(@PathVariable Long id, @RequestBody Task task){
-        return userService.update(id, task);
+    public User updateCita(@PathVariable Long id, @RequestBody User user){
+        return userService.update(id, user);
     }
 
 }

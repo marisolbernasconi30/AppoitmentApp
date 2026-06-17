@@ -2,6 +2,9 @@ package com.appointment.example.service;
 
 import com.appointment.example.dto.UserDTO;
 import com.appointment.example.repository.UserRepository;
+
+import java.util.List;
+
 import org.springframework.stereotype.Service;
 import com.appointment.example.entity.User;
 
@@ -40,6 +43,36 @@ public class UserService {
         savedUserDTO.setPhonenumber(savedUser.getPhonenumber());
         savedUserDTO.setActive(savedUser.isActive());
         return savedUserDTO; //devolvemos el dto del usuario guardado
+    }
+
+    public List<User> listar() {
+       return userRepository.findAll(); //Metodo get, lista TODAS las tareas
+    }
+
+    public User getCitaById(Long id) {
+       return userRepository.findById(id).orElseThrow(() -> new RuntimeException("User no encontrado"));
+    }
+
+    public void deleteCita(Long id) {
+        userRepository.deleteById(id);
+    }
+
+    public User doneCita(Long id) {
+       return userRepository.findByIsCompletedFalse();
+    }
+
+    public User update(Long id, User user) {
+         User citaActualizada = new User(); //creamos una nueva instancia de User
+        citaActualizada.setNameUser(user.getNameUser()); //seteamos el nombre del usuario con el valor del dto
+       citaActualizada.setLastname(user.getLastname());
+        citaActualizada.setDni(user.getDni());
+        citaActualizada.setNameSpecialist(user.getNameSpecialist());
+        citaActualizada.setDate(user.getDate());
+        citaActualizada.setPhonenumber(user.getPhonenumber());
+        citaActualizada.setActive(user.isActive());
+
+         
+        return userRepository.save(citaActualizada);
     }
 
 
