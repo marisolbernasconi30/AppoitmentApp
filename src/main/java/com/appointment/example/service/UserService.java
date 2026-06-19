@@ -19,7 +19,7 @@ public class UserService {
         this.userRepository = userRepository;
     }
 
-    public UserDTO createUser(UserDTO dto){
+    public UserDTO createUser(UserDTO dto){ //este es para CREAR EL USUARIO  @PostMapping("/createUser")
         //recibe un dto y lo tiene que transformar en entity para guardarlo en la base de datos
         User user = new User(); //creamos una nueva instancia de User
         user.setNameUser(dto.getNameUser()); //seteamos el nombre del usuario con el valor del dto
@@ -45,19 +45,20 @@ public class UserService {
         return savedUserDTO; //devolvemos el dto del usuario guardado
     }
 
-    public List<User> listar() {
+    public List<User> listar() { //@GetMapping ("/CitasList") //me lista TODAS LAS CITAS ¿TODAS ? O SEA, ACTIVAS E INACTIVAS
        return userRepository.findAll(); //Metodo get, lista TODAS las tareas
     }
 
-    public User getCitaById(Long id) {
+    public User getCitaById(Long id) { //@GetMapping("/{id}") //ME TRAE LA TAREA POR ID 
        return userRepository.findById(id).orElseThrow(() -> new RuntimeException("User no encontrado"));
     }
 
-    public void deleteCita(Long id) {
+    public void deleteCita(Long id) {  // 5) puedo eliminar de la faz de la tierra esa CITA //METODO DELETE @DeleteMapping("/eliminar/{id}")
+
         userRepository.deleteById(id);
     }
 
-    public User doneCita(Long id) {
+    public User doneCita(Long id) { //@PutMapping("/{id}/done") //ESTE ES EL METODO PARA COMPLETAR LA CITA, O SEA, PASARLA DE TRUE A FALSE
 
          User user = userRepository.findById(id)
             .orElseThrow(() -> new RuntimeException("Cita no encontrada"));
@@ -67,7 +68,7 @@ public class UserService {
         return userRepository.save(user);
     }
 
-   public User update(Long id, User user) {
+   public User update(Long id, User user) { //puedo editar el contenido de  esa cita // METODO PUT   @PutMapping("/modificar/{id}")
 
     User citaActualizada = userRepository.findById(id)
             .orElseThrow(() -> new RuntimeException("Cita no encontrada"));
