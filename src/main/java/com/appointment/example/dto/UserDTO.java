@@ -1,6 +1,6 @@
 package com.appointment.example.dto;
 
-import java.util.Date;
+import java.util.Calendar;
 
 public class UserDTO {
 /*
@@ -14,7 +14,7 @@ he same data of the person (name, lastname, DNI, person_appointment
     private String lastname;
     private int dni;
     private String nameSpecialist;
-    private Date date;
+    private Calendar calendario;
     private Long phonenumber;
     private boolean isActive = true;
 
@@ -36,12 +36,12 @@ he same data of the person (name, lastname, DNI, person_appointment
         this.nameSpecialist = nameSpecialist;
     }
 
-    public Date getDate() {
-        return date;
+    public Calendar getCalendario() {
+        return calendario;
     }
 
-    public void setDate(Date date) {
-        this.date = date;
+    public void setCalendario(Calendar calendario) {
+        this.calendario = calendario;
     }
 
     public Long getPhonenumber() {
