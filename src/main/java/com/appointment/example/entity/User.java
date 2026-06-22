@@ -4,7 +4,7 @@ package com.appointment.example.entity;
 import jakarta.persistence.*;
 
 
-import java.util.Date;
+import java.util.Calendar;
 
 @Entity
 @Table(name = "user_appointment")
@@ -18,19 +18,22 @@ public class User {
     private String lastname;
     private int dni;
     private String nameSpecialist;
-    private Date date;
+
+@Temporal
+
+    private Calendar calendario;
     private Long phonenumber;
     private boolean isActive = true;
 
     public User (){
     }
 
-    public User (String nameUser, String lastname, int dni, String nameSpecialist, Date date, Long phonenumber){
+    public User (String nameUser, String lastname, int dni, String nameSpecialist, Calendar calendario, Long phonenumber){
         this.nameUser = nameUser;
         this.lastname = lastname;
         this.dni = dni;
         this.nameSpecialist = nameSpecialist;
-        this.date = date;
+        this.calendario = calendario;
         this.phonenumber = phonenumber;
         //this.isActive = isActive;
     }
@@ -51,12 +54,12 @@ public class User {
         this.nameSpecialist = nameSpecialist;
     }
 
-    public Date getDate() {
-        return date;
+    public Calendar getCalendario() {
+        return calendario;
     }
 
-    public void setDate(Date date) {
-        this.date = date;
+    public void setCalendario(Calendar calendario) {
+        this.calendario = calendario;
     }
 
     public Long getPhonenumber() {
