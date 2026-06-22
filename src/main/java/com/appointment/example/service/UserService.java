@@ -26,7 +26,7 @@ public class UserService {
        user.setLastname(dto.getLastname());
         user.setDni(dto.getDni());
         user.setNameSpecialist(dto.getNameSpecialist());
-        user.setDate(dto.getDate());
+        user.setCalendario(dto.getCalendario());
         user.setPhonenumber(dto.getPhonenumber());
         user.setActive(dto.isActive());
 
@@ -39,7 +39,7 @@ public class UserService {
         savedUserDTO.setLastname(savedUser.getLastname());
         savedUserDTO.setDni(savedUser.getDni());
         savedUserDTO.setNameSpecialist(savedUser.getNameSpecialist());
-        savedUserDTO.setDate(savedUser.getDate());
+        savedUserDTO.setCalendario(savedUser.getCalendario());
         savedUserDTO.setPhonenumber(savedUser.getPhonenumber());
         savedUserDTO.setActive(savedUser.isActive());
         return savedUserDTO; //devolvemos el dto del usuario guardado
@@ -76,7 +76,7 @@ public class UserService {
     citaActualizada.setLastname(user.getLastname());
     citaActualizada.setDni(user.getDni());
     citaActualizada.setNameSpecialist(user.getNameSpecialist());
-    citaActualizada.setDate(user.getDate());
+    citaActualizada.setCalendario(user.geCalendario());
     citaActualizada.setPhonenumber(user.getPhonenumber());
     citaActualizada.setActive(user.isActive());
 
