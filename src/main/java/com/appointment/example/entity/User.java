@@ -19,7 +19,7 @@ public class User {
     private int dni;
     private String nameSpecialist;
 
-@Temporal
+@Temporal(TemporalType.TIMESTAMP)
 
     private Calendar calendario;
     private Long phonenumber;
