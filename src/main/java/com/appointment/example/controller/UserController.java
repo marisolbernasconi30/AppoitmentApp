@@ -67,7 +67,7 @@ public class UserController {
     }
 
 
-    //puedo editar el contenido de  esa cita // METODO PUT 
+    //puedo editar el contenido de  esa cita // METODO PUT   @PutMapping("/modificar/{id}")
 
     @PutMapping("/modificar/{id}")
     public User updateCita(@PathVariable Long id, @RequestBody User user){
