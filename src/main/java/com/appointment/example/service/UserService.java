@@ -77,7 +77,7 @@ public class UserService {
     citaActualizada.setLastname(user.getLastname());
     citaActualizada.setDni(user.getDni());
     citaActualizada.setNameSpecialist(user.getNameSpecialist());
-    citaActualizada.setCalendario(user.geCalendario());
+    citaActualizada.setCalendario(user.getCalendario());
     citaActualizada.setPhonenumber(user.getPhonenumber());
     citaActualizada.setActive(user.isActive());
 

@@ -3,8 +3,8 @@ package com.appointment.example.entity;
 
 import jakarta.persistence.*;
 
+import java.time.LocalDateTime;
 
-import java.util.Calendar;
 
 @Entity
 @Table(name = "user_appointment")
@@ -19,21 +19,26 @@ public class User {
     private int dni;
     private String nameSpecialist;
 
-@Temporal(TemporalType.TIMESTAMP)
 
-    private Calendar calendario;
+
+    private LocalDateTime appointmentDateTime;
+
+    /*
+    en postman para llamar a la fecha es: 
+     "appointmentDateTime": "2026-06-25T15:30:00",
+    */
     private Long phonenumber;
     private boolean isActive = true;
 
     public User (){
     }
 
-    public User (String nameUser, String lastname, int dni, String nameSpecialist, Calendar calendario, Long phonenumber){
+    public User (String nameUser, String lastname, int dni, String nameSpecialist, LocalDateTime appointmentDateTime, Long phonenumber){
         this.nameUser = nameUser;
         this.lastname = lastname;
         this.dni = dni;
         this.nameSpecialist = nameSpecialist;
-        this.calendario = calendario;
+        this.appointmentDateTime = appointmentDateTime;
         this.phonenumber = phonenumber;
         //this.isActive = isActive;
     }
@@ -54,12 +59,12 @@ public class User {
         this.nameSpecialist = nameSpecialist;
     }
 
-    public Calendar getCalendario() {
-        return calendario;
+    public LocalDateTime getCalendario() {
+        return appointmentDateTime;
     }
 
-    public void setCalendario(Calendar calendario) {
-        this.calendario = calendario;
+    public void setCalendario(LocalDateTime appointmentDateTime) {
+        this.appointmentDateTime = appointmentDateTime;
     }
 
     public Long getPhonenumber() {
