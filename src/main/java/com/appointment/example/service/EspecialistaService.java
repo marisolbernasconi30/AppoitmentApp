@@ -63,7 +63,6 @@ public Especialista update(Long especialistaId, EspecialistaDTO dto){
     especialista.setEspecialistadni(dto.getEspecialistadni());
     especialista.setPhonenumberEspecialista(dto.getPhonenumberEspecialista());
     especialista.setActiveEspecialista(dto.isActiveEspecialista());
-
     return especialistaRepository.save(especialista);
     
 }
@@ -74,6 +73,43 @@ public Especialista update(Long especialistaId, EspecialistaDTO dto){
 public void delete(Long especialistaId){
     especialistaRepository.deleteById(especialistaId);
 }
+
+public List<Especialista> findAll() { // @GetMapping("EspecialistasList")
+   return especialistaRepository.findAll();
+}
+
+public Especialista deleteEspecialista(String especialistaId) {
+
+    Especialista especialista = especialistaRepository.findById(Long.parseLong(especialistaId))
+            .orElseThrow(() -> new RuntimeException("Especialista no encontrado"));
+            especialista.setActiveEspecialista(false);
+        return especialistaRepository.save(especialista);
+        
+
+}
+
+public Especialista updateEspecialista(String especialistaId, Especialista especialista) {
+
+    Especialista especialistaActualizado = especialistaRepository.findById(Long.parseLong(especialistaId))
+            .orElseThrow(() -> new RuntimeException("Especialista no encontrado"));
+
+
+    especialistaActualizado.setEspecialistaId(especialista.getEspecialistaId());
+    especialistaActualizado.setEspecialistaName(especialista.getEspecialistaName());
+    especialistaActualizado.setEspecialistalastname(especialista.getEspecialistalastname());
+    especialistaActualizado.setEspecialistadni(especialista.getEspecialistadni());
+    especialistaActualizado.setPhonenumberEspecialista(especialista.getPhonenumberEspecialista());
+    especialistaActualizado.setActiveEspecialista(especialista.isActiveEspecialista());
+
+    return especialistaRepository.save(especialistaActualizado);
+    
+
+}
+
+public List<Especialista> findAllByArea(String areaEspecialista) {
+   return especialistaRepository.findByAreaEspecialista(areaEspecialista);
+}
+
 
 
 }

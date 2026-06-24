@@ -5,6 +5,7 @@ public class EspecialistaDTO {
     private Long especialistaId;
     private String especialistaName;
     private String especialistalastname;
+    private String areaEspecialista;
     private int especialistadni;
     private Long phonenumberEspecialista;
     private boolean isActiveEspecialista = true;
@@ -29,6 +30,14 @@ public class EspecialistaDTO {
     public void setEspecialistalastname(String especialistalastname) {
         this.especialistalastname = especialistalastname;
     }
+
+    public String getAreaEspecialista() {
+        return areaEspecialista;
+    }
+    public void setAreaEspecialista(String areaEspecialista) {
+        this.areaEspecialista = areaEspecialista;
+    }
+
     public int getEspecialistadni() {
         return especialistadni;
     }

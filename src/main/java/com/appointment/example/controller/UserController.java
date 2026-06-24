@@ -58,6 +58,7 @@ public class UserController {
     @DeleteMapping("/eliminar/{id}")
     public void deleteCita(@PathVariable Long id) {
        userService.deleteCita(id);
+    
     }
 
 

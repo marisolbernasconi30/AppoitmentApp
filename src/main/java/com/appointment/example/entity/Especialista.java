@@ -16,6 +16,7 @@ public class Especialista {
     private Long especialistaId;
     private String especialistaName;
     private String especialistalastname;
+    private String areaEspecialista;
     private int especialistadni;
     private Long phonenumberEspecialista;
     private boolean isActiveEspecialista = true;
@@ -23,9 +24,10 @@ public class Especialista {
     public Especialista (){
     }
 
-    public Especialista (String especialistaName, String especialistalastname, int especialistadni,  Long phonenumberEspecialista){
+    public Especialista (String especialistaName, String especialistalastname, String areaEspecialista, int especialistadni,  Long phonenumberEspecialista){
         this.especialistaName = especialistaName;
         this.especialistalastname = especialistalastname;
+        this.areaEspecialista = areaEspecialista;
         this.especialistadni = especialistadni;
         this.phonenumberEspecialista = phonenumberEspecialista;
     }
@@ -51,6 +53,14 @@ public class Especialista {
     public void setEspecialistalastname(String especialistalastname) {
         this.especialistalastname = especialistalastname;
     }
+
+     public String getAreaEspecialista() {
+        return areaEspecialista;
+    }
+    public void setAreaEspecialista(String areaEspecialista) {
+        this.areaEspecialista = areaEspecialista;
+    }
+
     public int getEspecialistadni() {
         return especialistadni;
     }
@@ -70,4 +80,5 @@ public class Especialista {
         this.isActiveEspecialista = isActiveEspecialista;
     }
 
+  
 }
