@@ -1,5 +1,10 @@
 package com.appointment.example.repository;
 
-public class TurnoRepository {
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import com.appointment.example.entity.Turno;
+
+
+public interface TurnoRepository  extends JpaRepository<Turno, Long> {
     
 }

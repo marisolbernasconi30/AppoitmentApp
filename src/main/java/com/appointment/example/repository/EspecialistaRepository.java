@@ -4,6 +4,8 @@ import com.appointment.example.entity.Especialista;
 import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.List;
 
+
+
 public interface EspecialistaRepository extends JpaRepository<Especialista, Long> {
 
     Especialista findByEspecialistaId(Long especialistaId);
