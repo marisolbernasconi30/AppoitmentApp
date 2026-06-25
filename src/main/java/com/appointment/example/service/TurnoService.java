@@ -1,5 +1,7 @@
 package com.appointment.example.service;
 
+import java.time.LocalDateTime;
+
 import org.springframework.stereotype.Service;
 
 import com.appointment.example.dto.TurnoDTO;
@@ -10,8 +12,11 @@ import com.appointment.example.repository.TurnoRepository;
 import com.appointment.example.repository.UserRepository;
 import com.appointment.example.entity.User;
 
+
 @Service
 public class TurnoService {
+
+    
 
     private final TurnoRepository turnoRepository;
     private final EspecialistaRepository especialistaRepository;
@@ -46,18 +51,31 @@ public class TurnoService {
             .orElseThrow(() ->
                     new RuntimeException("Usuario no encontrado"));
 
-    Turno turno = new Turno();
+    // --- NUEVA LÓGICA: Cálculo automático de los 30 minutos ---
+    LocalDateTime inicio = dto.getFechaInicial();
+    LocalDateTime fin = inicio.plusMinutes(30);
 
+    // --- NUEVA LÓGICA: Validación de superposición de turnos ---
+    // (Buscamos si el especialista ya tiene un turno que se cruce en este rango)
+    boolean horarioOcupado = turnoRepository.existsTurnoSuperpuesto(
+            especialista.getEspecialistaId(), inicio, fin
+    );
+
+    if (horarioOcupado) {
+        throw new RuntimeException("El especialista ya tiene un turno agendado en ese horario.");
+    }
+    // ----------------------------------------------------------
+
+    Turno turno = new Turno();
     turno.setEspecialista(especialista);
     turno.setUser(user);
-    turno.setFechaInicial(dto.getFechaInicial());
-    turno.setFechaFinal(dto.getFechaFinal());
-    turno.setActive(dto.isActive());
+    turno.setFechaInicial(inicio); // Usamos la fecha de inicio
+    turno.setFechaFinal(fin);       // Asignamos el fin calculado automáticamente
+    turno.setActive(true);         // Forzamos que nazca activo por defecto
 
     Turno guardado = turnoRepository.save(turno);
 
     TurnoDTO respuesta = new TurnoDTO();
-
     respuesta.setTurnoId(guardado.getTurnoId());
     respuesta.setEspecialistaId(
             guardado.getEspecialista().getEspecialistaId());
