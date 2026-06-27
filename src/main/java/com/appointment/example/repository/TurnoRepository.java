@@ -9,6 +9,7 @@ import com.appointment.example.entity.Turno;
 
 public interface TurnoRepository  extends JpaRepository<Turno, Long> {
 
-    boolean existsTurnoSuperpuesto(long especialistaId, LocalDateTime inicio, LocalDateTime fin);
+
+    boolean existsByEspecialistaEspecialistaIdAndFechaInicial(Long especialistaId, LocalDateTime inicio, LocalDateTime fin);
     
 }

@@ -57,11 +57,11 @@ public class TurnoService {
 
     // --- NUEVA LÓGICA: Validación de superposición de turnos ---
     // (Buscamos si el especialista ya tiene un turno que se cruce en este rango)
-    boolean horarioOcupado = turnoRepository.existsTurnoSuperpuesto(
+    boolean active = turnoRepository.existsByEspecialistaEspecialistaIdAndFechaInicial(
             especialista.getEspecialistaId(), inicio, fin
     );
 
-    if (horarioOcupado) {
+    if (active) {
         throw new RuntimeException("El especialista ya tiene un turno agendado en ese horario.");
     }
     // ----------------------------------------------------------
@@ -86,6 +86,8 @@ public class TurnoService {
     respuesta.setActive(guardado.isActive());
 
     return respuesta;
+
+
 }
 
         

@@ -26,6 +26,16 @@ public class TurnoController {
     public TurnoDTO create(@RequestBody TurnoDTO turnoDTO){
         return turnoService.createTurno(turnoDTO);
     }
+
+    /*
+    {
+    "especialistaId": 1,
+    "userId": 3,
+    "fechaInicial": "2026-06-25T10:00:00",
+    "fechaFinal": "2026-06-25T11:00:00",
+    "active": true
+}
+    */
     
     //este es un endpoint para LISTAR LOS TURNOS segun la fecha de inicio
 

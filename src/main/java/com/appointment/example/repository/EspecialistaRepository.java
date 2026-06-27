@@ -9,8 +9,8 @@ import java.util.List;
 public interface EspecialistaRepository extends JpaRepository<Especialista, Long> {
 
     Especialista findByEspecialistaId(Long especialistaId);
-    Especialista findByIsActiveTrue();
-    Especialista findByIsActiveFalse();
+    Especialista findByisActiveEspecialistaTrue();
+    Especialista findByisActiveEspecialistaFalse();
     List<Especialista> findAll();
 	List<Especialista> findByAreaEspecialista(String areaEspecialista);
 
