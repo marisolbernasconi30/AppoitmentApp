@@ -10,10 +10,10 @@ public class EspecialistaDTO {
     private Long phonenumberEspecialista;
     private boolean isActiveEspecialista = true;
 
-    public long getEspecialistaId() {
+    public Long getEspecialistaId() {
         return especialistaId;
     }
-    public void setEspecialistaId(long especialistaId) {
+    public void setEspecialistaId(Long especialistaId) {
         this.especialistaId = especialistaId;
     }
 

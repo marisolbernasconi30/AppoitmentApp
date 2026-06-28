@@ -29,7 +29,7 @@ public class EspecialistaController {
     }
 
     //CREAMOS UN NUEVO ESPECIALISTA
-    @PostMapping("NuevoEspecialista") 
+    @PostMapping("NuevoEspecialista") //funciona
     public EspecialistaDTO postEspecialista(@RequestBody EspecialistaDTO especialistaDTO) {
         
         return especialistaService.save(especialistaDTO);
@@ -39,33 +39,33 @@ public class EspecialistaController {
 
     //BUSCAMOS UN ESPECIALISTA POR ID
 
-    @GetMapping("EspecialistaId")
+    @GetMapping("EspecialistaId/{especialistaId}")//corregir
     public String especialistaId(@PathVariable Long especialistaId) {
         return new String();
     }
     
 
     //BUSCAMOS A TODOS LOS ESPECIALISTAS
-    @GetMapping("EspecialistasList")
+    @GetMapping("EspecialistasList") //funciona
     public List<Especialista> especialistasList() {
         return especialistaService.findAll();
     }
 
      //BUSCAMOS A TODOS LOS ESPECIALISTAS SEGUN SU AREA
-    @GetMapping("EspecialistasList/{areaEspecialista}")
+    @GetMapping("EspecialistasList/{areaEspecialista}") //funciona
     public List<Especialista> especialistasListByArea(@PathVariable String areaEspecialista) {
         return especialistaService.findAllByArea(areaEspecialista);
     }
 
     //ELIMINAMOS UN ESPECIALISTA POR ID
     @DeleteMapping("path/{especialistaId}")
-    public Especialista deleteEspecialista(@PathVariable String especialistaId) {
+    public Especialista deleteEspecialista(@PathVariable Long especialistaId) {
         return especialistaService.deleteEspecialista(especialistaId);
     }
 
     //ACTUALIZAMOS UN ESPECIALISTA POR ID
-    @PutMapping("path/{especialistaId}")
-    public Especialista actualizarEspecialista(@PathVariable String especialistaId, @RequestBody Especialista especialista) {
+    @PutMapping("path/{especialistaId}") //me da error
+    public Especialista actualizarEspecialista(@PathVariable Long especialistaId, @RequestBody Especialista especialista) { //aca hay un error, el id es Long
         return especialistaService.updateEspecialista(especialistaId, especialista); 
     }
         

@@ -16,25 +16,30 @@ public class EspecialistaService {
     }
 
     public EspecialistaDTO save(EspecialistaDTO especialistaDTO) {
-        Especialista especialista = new Especialista();
-        especialista.setEspecialistaId(especialistaDTO.getEspecialistaId());
-        especialista.setEspecialistaName(especialistaDTO.getEspecialistaName());
-        especialista.setEspecialistalastname(especialistaDTO.getEspecialistalastname());
-        especialista.setEspecialistadni(especialistaDTO.getEspecialistadni());
-        especialista.setPhonenumberEspecialista(especialistaDTO.getPhonenumberEspecialista());
-        especialista.setActiveEspecialista(especialistaDTO.isActiveEspecialista());
 
-        Especialista savedEspecialista = especialistaRepository.save(especialista);
+    Especialista especialista = new Especialista();
 
-        EspecialistaDTO savedEspecialistaDTO = new EspecialistaDTO();
-        savedEspecialistaDTO.setEspecialistaId(savedEspecialista.getEspecialistaId());
-        savedEspecialistaDTO.setEspecialistaName(savedEspecialista.getEspecialistaName());
-        savedEspecialistaDTO.setEspecialistalastname(savedEspecialista.getEspecialistalastname());
-        savedEspecialistaDTO.setEspecialistadni(savedEspecialista.getEspecialistadni());
-        savedEspecialistaDTO.setPhonenumberEspecialista(savedEspecialista.getPhonenumberEspecialista());
-        savedEspecialistaDTO.setActiveEspecialista(savedEspecialista.isActiveEspecialista());
+    // NO seteamos el ID porque es un alta (POST)
+    especialista.setEspecialistaName(especialistaDTO.getEspecialistaName());
+    especialista.setEspecialistalastname(especialistaDTO.getEspecialistalastname());
+    especialista.setAreaEspecialista(especialistaDTO.getAreaEspecialista());
+    especialista.setEspecialistadni(especialistaDTO.getEspecialistadni());
+    especialista.setPhonenumberEspecialista(especialistaDTO.getPhonenumberEspecialista());
+    especialista.setActiveEspecialista(especialistaDTO.isActiveEspecialista());
 
-        return savedEspecialistaDTO;
+    Especialista savedEspecialista = especialistaRepository.save(especialista);
+
+    EspecialistaDTO savedEspecialistaDTO = new EspecialistaDTO();
+
+    savedEspecialistaDTO.setEspecialistaId(savedEspecialista.getEspecialistaId());
+    savedEspecialistaDTO.setEspecialistaName(savedEspecialista.getEspecialistaName());
+    savedEspecialistaDTO.setEspecialistalastname(savedEspecialista.getEspecialistalastname());
+    savedEspecialistaDTO.setAreaEspecialista(savedEspecialista.getAreaEspecialista());
+    savedEspecialistaDTO.setEspecialistadni(savedEspecialista.getEspecialistadni());
+    savedEspecialistaDTO.setPhonenumberEspecialista(savedEspecialista.getPhonenumberEspecialista());
+    savedEspecialistaDTO.setActiveEspecialista(savedEspecialista.isActiveEspecialista());
+
+    return savedEspecialistaDTO;
     }
     
 
@@ -78,9 +83,9 @@ public List<Especialista> findAll() { // @GetMapping("EspecialistasList")
    return especialistaRepository.findAll();
 }
 
-public Especialista deleteEspecialista(String especialistaId) {
+public Especialista deleteEspecialista(Long especialistaId) {
 
-    Especialista especialista = especialistaRepository.findById(Long.parseLong(especialistaId))
+    Especialista especialista = especialistaRepository.findById(especialistaId)
             .orElseThrow(() -> new RuntimeException("Especialista no encontrado"));
             especialista.setActiveEspecialista(false);
         return especialistaRepository.save(especialista);
@@ -88,13 +93,13 @@ public Especialista deleteEspecialista(String especialistaId) {
 
 }
 
-public Especialista updateEspecialista(String especialistaId, Especialista especialista) {
+public Especialista updateEspecialista(Long especialistaId, Especialista especialista) {
 
-    Especialista especialistaActualizado = especialistaRepository.findById(Long.parseLong(especialistaId))
+    Especialista especialistaActualizado = especialistaRepository.findById(especialistaId)
             .orElseThrow(() -> new RuntimeException("Especialista no encontrado"));
 
 
-    especialistaActualizado.setEspecialistaId(especialista.getEspecialistaId());
+   
     especialistaActualizado.setEspecialistaName(especialista.getEspecialistaName());
     especialistaActualizado.setEspecialistalastname(especialista.getEspecialistalastname());
     especialistaActualizado.setEspecialistadni(especialista.getEspecialistadni());
