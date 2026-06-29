@@ -3,7 +3,7 @@ package com.appointment.example.entity;
 
 import jakarta.persistence.*;
 
-import java.time.LocalDateTime;
+//import java.time.LocalDateTime;
 
 
 @Entity
@@ -17,11 +17,11 @@ public class User {
     private String nameUser;
     private String lastname;
     private int dni;
-    private String nameSpecialist;
+   // private String nameSpecialist; //hay que borrar
 
 
 
-    private LocalDateTime appointmentDateTime;
+   // private LocalDateTime appointmentDateTime; //hay que borrar
 
     /*
     en postman para llamar a la fecha es: 
@@ -33,12 +33,12 @@ public class User {
     public User (){
     }
 
-    public User (String nameUser, String lastname, int dni, String nameSpecialist, LocalDateTime appointmentDateTime, Long phonenumber){
+    public User (String nameUser, String lastname, int dni, /*String nameSpecialist, LocalDateTime appointmentDateTime,*/ Long phonenumber){
         this.nameUser = nameUser;
         this.lastname = lastname;
         this.dni = dni;
-        this.nameSpecialist = nameSpecialist;
-        this.appointmentDateTime = appointmentDateTime;
+       // this.nameSpecialist = nameSpecialist; //borrar
+       // this.appointmentDateTime = appointmentDateTime; //borar
         this.phonenumber = phonenumber;
         //this.isActive = isActive;
     }
@@ -51,21 +51,21 @@ public class User {
         this.dni = dni;
     }
 
-    public String getNameSpecialist() {
+   /*  public String getNameSpecialist() { //borrar
         return nameSpecialist;
     }
 
-    public void setNameSpecialist(String nameSpecialist) {
+    public void setNameSpecialist(String nameSpecialist) { //borrar
         this.nameSpecialist = nameSpecialist;
     }
 
-    public LocalDateTime getCalendario() {
+    public LocalDateTime getCalendario() { //borrar
         return appointmentDateTime;
     }
 
-    public void setCalendario(LocalDateTime appointmentDateTime) {
+    public void setCalendario(LocalDateTime appointmentDateTime) { //borrar
         this.appointmentDateTime = appointmentDateTime;
-    }
+    }*/
 
     public Long getPhonenumber() {
         return phonenumber;

@@ -22,7 +22,7 @@ public class TurnoController {
     }
 
     //este es un endpoint para CREAR EL TURNO
-    @PostMapping("/nuevoTurno") 
+    @PostMapping("/nuevoTurno")  //funciona
     public TurnoDTO create(@RequestBody TurnoDTO turnoDTO){
         return turnoService.createTurno(turnoDTO);
     }
@@ -46,6 +46,38 @@ public class TurnoController {
     //este es un endpoint para modificar el turno segun el id del turno
 
     //este es un endpoint para hacer el eliminado logico (dar de baja un turno) segun el id del turno
+
+
+
+
+
+    /*
+    
+    estos son los endpoints que tenia del userController que estaban de mas:
+
+    // Devuelve la lista de tareas NO COMPLETADAS, TAREAS ACTIVAS, TAREAS PENDIENTES A HACER
+    @GetMapping("/alta")//borrar
+    public List<User> listarCitaHecha(){
+        return userService.listar();
+    }
+
+    @PutMapping("/{id}/done") //ESTE ES EL METODO PARA COMPLETAR LA CITA, O SEA, PASARLA DE TRUE A FALSE
+    public User doneCita(@PathVariable Long id){ //borrar
+        return userService.doneCita(id);
+    }
+    
+     // CITAS PENDIENTES 
+
+@GetMapping("/baja")//borrar
+    public List<User> listarCitaBaja(){
+        return userService.listar();
+    }
+
+    
+    
+    
+    
+    */
     
 
 }

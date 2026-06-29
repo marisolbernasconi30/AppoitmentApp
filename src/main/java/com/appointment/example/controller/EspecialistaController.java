@@ -39,9 +39,9 @@ public class EspecialistaController {
 
     //BUSCAMOS UN ESPECIALISTA POR ID
 
-    @GetMapping("EspecialistaId/{especialistaId}")//corregir
-    public String especialistaId(@PathVariable Long especialistaId) {
-        return new String();
+    @GetMapping("EspecialistaId/{especialistaId}")//funciona
+    public Especialista especialistaId(@PathVariable Long especialistaId) {
+        return especialistaService.findById(especialistaId);
     }
     
 
@@ -58,13 +58,13 @@ public class EspecialistaController {
     }
 
     //ELIMINAMOS UN ESPECIALISTA POR ID
-    @DeleteMapping("path/{especialistaId}")
+    @DeleteMapping("path/{especialistaId}") //Funciona
     public Especialista deleteEspecialista(@PathVariable Long especialistaId) {
         return especialistaService.deleteEspecialista(especialistaId);
     }
 
     //ACTUALIZAMOS UN ESPECIALISTA POR ID
-    @PutMapping("path/{especialistaId}") //me da error
+    @PutMapping("path/{especialistaId}") //Funciona
     public Especialista actualizarEspecialista(@PathVariable Long especialistaId, @RequestBody Especialista especialista) { //aca hay un error, el id es Long
         return especialistaService.updateEspecialista(especialistaId, especialista); 
     }

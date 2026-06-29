@@ -44,7 +44,7 @@ public class EspecialistaService {
     
 
   //GET (Obtener) Repository → Entity → DTO → Cliente 
-public Especialista getEspecialistaId(Long especialistaId) { 
+public Especialista findById(Long especialistaId) { 
        return especialistaRepository.findById(especialistaId).orElseThrow(() -> new RuntimeException("Especialista no encontrado"));
     }
 
@@ -57,19 +57,21 @@ public List<Especialista> listarEspecialistas() {
 
 //PUT (Actualizar) Cliente → DTO → Service → Entity existente → Repository
 
-public Especialista update(Long especialistaId, EspecialistaDTO dto){
+public Especialista updateEspecialista(Long especialistaId, Especialista especialista) {
 
-    Especialista especialista = especialistaRepository.findById(especialistaId)
-            .orElseThrow();
+    Especialista especialistaActualizado = especialistaRepository.findById(especialistaId)
+            .orElseThrow(() -> new RuntimeException("Especialista no encontrado"));
 
-    especialista.setEspecialistaId(dto.getEspecialistaId());
-    especialista.setEspecialistaName(dto.getEspecialistaName());
-    especialista.setEspecialistalastname(dto.getEspecialistalastname());
-    especialista.setEspecialistadni(dto.getEspecialistadni());
-    especialista.setPhonenumberEspecialista(dto.getPhonenumberEspecialista());
-    especialista.setActiveEspecialista(dto.isActiveEspecialista());
-    return especialistaRepository.save(especialista);
+    especialistaActualizado.setEspecialistaName(especialista.getEspecialistaName());
+    especialistaActualizado.setEspecialistalastname(especialista.getEspecialistalastname());
+    especialistaActualizado.setAreaEspecialista(especialista.getAreaEspecialista());
+    especialistaActualizado.setEspecialistadni(especialista.getEspecialistadni());
+    especialistaActualizado.setPhonenumberEspecialista(especialista.getPhonenumberEspecialista());
+    especialistaActualizado.setActiveEspecialista(especialista.isActiveEspecialista());
+
+    return especialistaRepository.save(especialistaActualizado);
     
+
 }
 
 
@@ -93,23 +95,7 @@ public Especialista deleteEspecialista(Long especialistaId) {
 
 }
 
-public Especialista updateEspecialista(Long especialistaId, Especialista especialista) {
 
-    Especialista especialistaActualizado = especialistaRepository.findById(especialistaId)
-            .orElseThrow(() -> new RuntimeException("Especialista no encontrado"));
-
-
-   
-    especialistaActualizado.setEspecialistaName(especialista.getEspecialistaName());
-    especialistaActualizado.setEspecialistalastname(especialista.getEspecialistalastname());
-    especialistaActualizado.setEspecialistadni(especialista.getEspecialistadni());
-    especialistaActualizado.setPhonenumberEspecialista(especialista.getPhonenumberEspecialista());
-    especialistaActualizado.setActiveEspecialista(especialista.isActiveEspecialista());
-
-    return especialistaRepository.save(especialistaActualizado);
-    
-
-}
 
 public List<Especialista> findAllByArea(String areaEspecialista) {
    return especialistaRepository.findByAreaEspecialista(areaEspecialista);
