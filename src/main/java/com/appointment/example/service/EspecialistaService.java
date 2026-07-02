@@ -77,13 +77,7 @@ public Especialista updateEspecialista(Long especialistaId, Especialista especia
 
 //DELETE Generalmente no necesitás DTO.
 
-public void delete(Long especialistaId){
-    especialistaRepository.deleteById(especialistaId);
-}
 
-public List<Especialista> findAll() { // @GetMapping("EspecialistasList")
-   return especialistaRepository.findAll();
-}
 
 public Especialista deleteEspecialista(Long especialistaId) {
 

@@ -1,6 +1,7 @@
 package com.appointment.example.service;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 import org.springframework.stereotype.Service;
 
@@ -32,11 +33,6 @@ public class TurnoService {
         this.userRepository = userRepository;
     }
 
-
-
-
-
-    
     //METODO POSTMAPPING CREAR
 
    public TurnoDTO createTurno(TurnoDTO dto) {
@@ -57,13 +53,16 @@ public class TurnoService {
 
     // --- NUEVA LÓGICA: Validación de superposición de turnos ---
     // (Buscamos si el especialista ya tiene un turno que se cruce en este rango)
-    boolean active = turnoRepository.existsByEspecialistaEspecialistaIdAndFechaInicial(
-            especialista.getEspecialistaId(), inicio, fin
-    );
+   boolean existe = turnoRepository.existsTurnoSuperpuesto(
+        especialista.getEspecialistaId(),
+        inicio,
+        fin
+);
 
-    if (active) {
-        throw new RuntimeException("El especialista ya tiene un turno agendado en ese horario.");
-    }
+if (existe) {
+    throw new RuntimeException(
+        "El especialista ya tiene un turno agendado en ese horario.");
+}
     // ----------------------------------------------------------
 
     Turno turno = new Turno();
@@ -86,9 +85,39 @@ public class TurnoService {
     respuesta.setActive(guardado.isActive());
 
     return respuesta;
+    }
+     
+
+   public List<Turno> findByFechaInicial(LocalDateTime fechaInicial) {
+   return turnoRepository.findByFechaInicial(fechaInicial);
+   }
+
+   public Turno findByEspecialistaId(Long especialistaId) {
+        return turnoRepository.findById(especialistaId).orElseThrow(() -> new RuntimeException("Especialista no encontrado"));
+   }
+
+   public Turno findByUserId(Long userId) { //ACA HAY UN ERROR
+    return turnoRepository.findAllById(userId).orElseThrow(() -> new RuntimeException("usuario no encontrado"));
+   }
+
+   public Turno update(Long turnoId, Turno turno) {
+    
+        Turno turnoActualizado = turnoRepository.findById(turnoId).orElseThrow(() -> new RuntimeException("Turno no modificado"));
+
+        turnoActualizado.setEspecialista(turno.getEspecialista());
+        turnoActualizado.setUser(turno.getUser());
+        turnoActualizado.setFechaFinal(turno.getFechaFinal());
+        turnoActualizado.setFechaInicial(turno.getFechaInicial());
+        turnoActualizado.setActive(turno.isActive());
+        
+
+        return turnoRepository.save(turnoActualizado);
+   }
 
 
-}
+   public List<Turno> listarTurnosInactivos(Long turnoId) {
+        return turnoRepository.findByActivaFalse(turnoId);
+   }
 
         
 }
