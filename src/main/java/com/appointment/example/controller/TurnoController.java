@@ -69,13 +69,11 @@ public class TurnoController {
 
     //este es un endpoint para hacer el eliminado logico (dar de baja un turno) segun el id del turno
 
-    @PutMapping("/{id}/done") //ESTE ES EL METODO PARA COMPLETAR LA CITA, O SEA, PASARLA DE TRUE A FALSE
+    @PutMapping("/{turnoId}/done") //ESTE ES EL METODO PARA COMPLETAR LA CITA, O SEA, PASARLA DE TRUE A FALSE
     public List<Turno> doneCita(@PathVariable Long turnoId){ 
         return turnoService.listarTurnosInactivos(turnoId);
     }
 
 
-
+ }
     
-
-}

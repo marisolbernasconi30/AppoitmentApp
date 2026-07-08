@@ -96,8 +96,8 @@ if (existe) {
         return turnoRepository.findById(especialistaId).orElseThrow(() -> new RuntimeException("Especialista no encontrado"));
    }
 
-   public Turno findByUserId(Long userId) { //ACA HAY UN ERROR
-    return turnoRepository.findAllById(userId).orElseThrow(() -> new RuntimeException("usuario no encontrado"));
+   public Turno findByUserId(Long userId) { 
+    return turnoRepository.findById(userId).orElseThrow(() -> new RuntimeException("usuario no encontrado"));
    }
 
    public Turno update(Long turnoId, Turno turno) {
@@ -116,7 +116,7 @@ if (existe) {
 
 
    public List<Turno> listarTurnosInactivos(Long turnoId) {
-        return turnoRepository.findByActivaFalse(turnoId);
+        return turnoRepository.findByActiveFalse(turnoId);
    }
 
         
