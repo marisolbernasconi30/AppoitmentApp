@@ -44,25 +44,34 @@ public class TurnoController {
     */
     
     //este es un endpoint para LISTAR LOS TURNOS segun la fecha de inicio
-    @GetMapping("/fechaInicio/{fechaInicial}")
+    @GetMapping("/fechaInicio/{fechaInicial}") //FUNCIONA
     public List<Turno> lista(@PathVariable LocalDateTime fechaInicial){
         return turnoService.findByFechaInicial(fechaInicial);
     }
+    //http://localhost:8080/turnos/fechaInicio/2026-06-25T10:00:00http://localhost:8080/turnos/fechaInicio/2026-06-25T10:00:00
 
     //este es un endpoint para listar los turnos segun el especialista
-      @GetMapping("/usuario/{userId}") 
+      @GetMapping("/usuario/{userId}") //No funciona. Filtra por el id de turno, no por el id del usuario
     public Turno getUserId(@PathVariable Long userId) {
         return turnoService.findByUserId(userId);
     }
 
     //este es un endpoint para listar los turnos segun el user
-    @GetMapping("/especialista/{especialistaId}")  
+    @GetMapping("/especialista/{especialistaId}")  //no funciona. Filtra por el id de turno, no por el id del especialista
     public Turno getEspecialistaId(@PathVariable Long especialistaId) { 
         return turnoService.findByEspecialistaId(especialistaId);
     }
 
     //este es un endpoint para modificar el turno segun el id del turno
-    @PutMapping("/modificar/{turnoId}") 
+    @PutMapping("/modificar/{turnoId}") //no funciona. 
+    /*
+    
+    le envio:
+    especialistaid, userid, fechainicial, actuve true. 
+    me devuelve; 
+    active true, especialista null, fecha final null, fecha inicial (bien), turno id, user null
+    
+    */
     public Turno updateCita(@PathVariable Long turnoId, @RequestBody Turno turno){
         return turnoService.update(turnoId, turno);
     }
@@ -70,6 +79,7 @@ public class TurnoController {
     //este es un endpoint para hacer el eliminado logico (dar de baja un turno) segun el id del turno
 
     @PutMapping("/{turnoId}/done") //ESTE ES EL METODO PARA COMPLETAR LA CITA, O SEA, PASARLA DE TRUE A FALSE
+    //no funciona. la cita sigue estando activa, aunque en postman me aparezca 200 ok
     public List<Turno> doneCita(@PathVariable Long turnoId){ 
         return turnoService.listarTurnosInactivos(turnoId);
     }
