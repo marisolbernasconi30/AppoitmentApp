@@ -52,9 +52,9 @@ public class TurnoController {
 
     //este es un endpoint para listar los turnos segun el especialista
    @GetMapping("/usuario/{userId}") //YA FUNCIONA
-public List<Turno> getUserId(@PathVariable Long userId) {
+    public List<Turno> getUserId(@PathVariable Long userId) {
     return turnoService.findByUserId(userId);
-}
+    }
 
     //este es un endpoint para listar los turnos segun el user
     @GetMapping("/especialista/{especialistaId}")  //YA FUNCIONA
@@ -63,25 +63,20 @@ public List<Turno> getUserId(@PathVariable Long userId) {
     }
 
     //este es un endpoint para modificar el turno segun el id del turno
-    @PutMapping("/modificar/{turnoId}") //NO FUNCIONA. 
-    /*
-    
-    le envio:
-    especialistaid, userid, fechainicial, actuve true. 
-    me devuelve; 
-    active true, especialista null, fecha final null, fecha inicial (bien), turno id, user null
-    
-    */
-    public Turno updateCita(@PathVariable Long turnoId, @RequestBody Turno turno){
-        return turnoService.update(turnoId, turno);
+    @PutMapping("/modificarTurno/{turnoId}")
+    public TurnoDTO updateTurno(
+        @PathVariable Long turnoId,
+        @RequestBody TurnoDTO dto) {
+
+    return turnoService.updateTurno(turnoId, dto);
     }
 
     //este es un endpoint para hacer el eliminado logico (dar de baja un turno) segun el id del turno
 
-    @PutMapping("/{turnoId}/done") //ESTE ES EL METODO PARA COMPLETAR LA CITA, O SEA, PASARLA DE TRUE A FALSE
-    //NO FUNCIONA. la cita sigue estando activa, aunque en postman me aparezca 200 ok
-    public List<Turno> doneCita(@PathVariable Long turnoId){ 
-        return turnoService.listarTurnosInactivos();
+    @PutMapping("/doneTurno/{turnoId}") //ESTE ES EL METODO PARA COMPLETAR LA CITA, O SEA, PASARLA DE TRUE A FALSE
+    //FUNCIONA
+    public Turno doneCita(@PathVariable Long turnoId){ 
+        return turnoService.turnosInactivos(turnoId);
     }
 
 

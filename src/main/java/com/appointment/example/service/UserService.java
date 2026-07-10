@@ -54,15 +54,7 @@ public class UserService {
         userRepository.deleteById(id);
     }
 
-    public User doneCita(Long id) { //@PutMapping("/{id}/done") //ESTE ES EL METODO PARA COMPLETAR LA CITA, O SEA, PASARLA DE TRUE A FALSE
 
-         User user = userRepository.findById(id)
-            .orElseThrow(() -> new RuntimeException("Cita no encontrada"));
-
-             user.setActive(false);
-
-        return userRepository.save(user);
-    }
 
    public User update(Long id, User user) { //puedo editar el contenido de  esa cita // METODO PUT   @PutMapping("/modificar/{id}")
 

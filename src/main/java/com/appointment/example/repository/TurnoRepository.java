@@ -30,9 +30,8 @@ public interface TurnoRepository  extends JpaRepository<Turno, Long> {
         @Param("inicio") LocalDateTime inicio,
         @Param("fin") LocalDateTime fin);
 
-    List<Turno> findByActiveFalse();
 
-   // Optional<Turno> findById(Long userId);
+   
 
     List<Turno> findByFechaInicial(LocalDateTime fechaInicial);
 

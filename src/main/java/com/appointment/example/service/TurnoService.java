@@ -100,24 +100,49 @@ if (existe) {
     return turnoRepository.findByUserUserId(userId);
 }
 
-   public Turno update(Long turnoId, Turno turno) {
-    
-        Turno turnoActualizado = turnoRepository.findById(turnoId).orElseThrow(() -> new RuntimeException("Turno no modificado"));
+   public TurnoDTO updateTurno(Long turnoId, TurnoDTO dto) {
 
-        turnoActualizado.setEspecialista(turno.getEspecialista());
-        turnoActualizado.setUser(turno.getUser());
-        turnoActualizado.setFechaFinal(turno.getFechaFinal());
-        turnoActualizado.setFechaInicial(turno.getFechaInicial());
-        turnoActualizado.setActive(turno.isActive());
-        
+    Turno turno = turnoRepository.findById(turnoId)
+            .orElseThrow(() -> new RuntimeException("Turno no encontrado"));
 
-        return turnoRepository.save(turnoActualizado);
-   }
+    Especialista especialista = especialistaRepository
+            .findById(dto.getEspecialistaId())
+            .orElseThrow(() -> new RuntimeException("Especialista no encontrado"));
 
+    User user = userRepository
+            .findById(dto.getUserId())
+            .orElseThrow(() -> new RuntimeException("Usuario no encontrado"));
 
-  public List<Turno> listarTurnosInactivos() {
-    return turnoRepository.findByActiveFalse();
+    // Actualizar el turno existente
+    turno.setEspecialista(especialista);
+    turno.setUser(user);
+    turno.setFechaInicial(dto.getFechaInicial());
+    turno.setFechaFinal(dto.getFechaInicial().plusMinutes(30));
+    turno.setActive(dto.isActive());
+
+    // Guardar los cambios
+    Turno guardado = turnoRepository.save(turno);
+
+    // Convertir a DTO
+    TurnoDTO respuesta = new TurnoDTO();
+    respuesta.setTurnoId(guardado.getTurnoId());
+    respuesta.setEspecialistaId(guardado.getEspecialista().getEspecialistaId());
+    respuesta.setUserId(guardado.getUser().getUserId());
+    respuesta.setFechaInicial(guardado.getFechaInicial());
+    respuesta.setFechaFinal(guardado.getFechaFinal());
+    respuesta.setActive(guardado.isActive());
+
+    return respuesta;
 }
+        
+  public Turno turnosInactivos(Long id) {//@PutMapping("/{id}/done")FUNCIONA
+
+        Turno turno = turnoRepository.findById(id).orElseThrow(() -> new RuntimeException("Turno no encontrado"));
+        turno.setActive(false);
+        return turnoRepository.save(turno);
+}
+
+
 
         
 }
