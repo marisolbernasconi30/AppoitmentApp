@@ -92,13 +92,13 @@ if (existe) {
    return turnoRepository.findByFechaInicial(fechaInicial);
    }
 
-   public Turno findByEspecialistaId(Long especialistaId) {
-        return turnoRepository.findById(especialistaId).orElseThrow(() -> new RuntimeException("Especialista no encontrado"));
-   }
+   public List<Turno> findByEspecialistaId(Long especialistaId) {
+    return turnoRepository.findByEspecialistaEspecialistaId(especialistaId);
+}
 
-   public Turno findByUserId(Long userId) { 
-    return turnoRepository.findById(userId).orElseThrow(() -> new RuntimeException("usuario no encontrado"));
-   }
+  public List<Turno> findByUserId(Long userId) {
+    return turnoRepository.findByUserUserId(userId);
+}
 
    public Turno update(Long turnoId, Turno turno) {
     
@@ -115,9 +115,9 @@ if (existe) {
    }
 
 
-   public List<Turno> listarTurnosInactivos(Long turnoId) {
-        return turnoRepository.findByActiveFalse(turnoId);
-   }
+  public List<Turno> listarTurnosInactivos() {
+    return turnoRepository.findByActiveFalse();
+}
 
         
 }

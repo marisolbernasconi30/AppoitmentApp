@@ -30,12 +30,14 @@ public interface TurnoRepository  extends JpaRepository<Turno, Long> {
         @Param("inicio") LocalDateTime inicio,
         @Param("fin") LocalDateTime fin);
 
-    List<Turno> findByActiveFalse(Long turnoId);
+    List<Turno> findByActiveFalse();
 
    // Optional<Turno> findById(Long userId);
 
     List<Turno> findByFechaInicial(LocalDateTime fechaInicial);
 
-    
-        // List<Inscripcion> findByTipoEntrenamientoAndActivaFalse(TipoEntrenamiento tipoEntrenamiento); //ME TRAE LOS INACTIVOS DE CADA ENTRENAMIENTO
+    List<Turno> findByUserUserId(Long userId);
+
+    List<Turno> findByEspecialistaEspecialistaId(Long especialistaId);
+
 }
