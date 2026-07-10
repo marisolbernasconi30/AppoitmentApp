@@ -63,6 +63,16 @@ if (existe) {
     throw new RuntimeException(
         "El especialista ya tiene un turno agendado en ese horario.");
 }
+
+        boolean usuarioOcupado = turnoRepository.existsTurnoSuperpuestoUsuario(  //este es para que el usuario no tenga dos turnos en el mismo horario
+        user.getUserId(),
+        inicio,
+        fin);
+
+        if (usuarioOcupado) {
+         throw new RuntimeException(
+            "El usuario ya tiene un turno en ese horario.");
+        }
     // ----------------------------------------------------------
 
     Turno turno = new Turno();

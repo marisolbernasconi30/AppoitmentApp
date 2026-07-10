@@ -8,12 +8,15 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+
 import org.springframework.web.bind.annotation.RestController;
 
 import com.appointment.example.dto.TurnoDTO;
 import com.appointment.example.entity.Turno;
 import com.appointment.example.service.TurnoService;
 import java.util.List;
+
+
 
 
 
@@ -79,6 +82,7 @@ public class TurnoController {
         return turnoService.turnosInactivos(turnoId);
     }
 
+    
 
  }
     

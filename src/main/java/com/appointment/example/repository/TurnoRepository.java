@@ -25,12 +25,24 @@ public interface TurnoRepository  extends JpaRepository<Turno, Long> {
     AND t.fechaInicial < :fin
     AND t.fechaFinal > :inicio
     """)
-    boolean existsTurnoSuperpuesto(
+    boolean existsTurnoSuperpuesto( //el especialista no puede tener dos turnos en el mismo horario
         @Param("especialistaId") Long especialistaId,
         @Param("inicio") LocalDateTime inicio,
         @Param("fin") LocalDateTime fin);
 
-
+        //esto es para que el usuario no pueda tener dos turnos en el mismo horario
+@Query("""
+SELECT COUNT(t) > 0
+FROM Turno t
+WHERE t.user.userId = :userId
+AND t.active = true
+AND t.fechaInicial < :fin
+AND t.fechaFinal > :inicio
+""")
+boolean existsTurnoSuperpuestoUsuario(
+        @Param("userId") Long userId,
+        @Param("inicio") LocalDateTime inicio,
+        @Param("fin") LocalDateTime fin);
    
 
     List<Turno> findByFechaInicial(LocalDateTime fechaInicial);
