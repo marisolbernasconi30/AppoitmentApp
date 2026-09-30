@@ -65,6 +65,12 @@ public class TurnoController {
         return turnoService.findByEspecialistaId(especialistaId);
     }
 
+    @GetMapping("/turnosDisponibles/{especialistaId}") //metodo para obtener los turnos disponibles de un especialista segun su id
+    public List<Turno> getTurnosDisponibles (@PathVariable Long especialistaId) {
+
+        return turnoService.getTurnosDisponibles(especialistaId);
+    }
+
     //este es un endpoint para modificar el turno segun el id del turno
     @PutMapping("/modificarTurno/{turnoId}")
     public TurnoDTO updateTurno(
