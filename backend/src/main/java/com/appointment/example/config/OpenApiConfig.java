@@ -10,9 +10,9 @@ import io.swagger.v3.oas.annotations.security.SecurityScheme;
 @Configuration
 @OpenAPIDefinition(
     info = @Info(
-        title = "Parking Lot API",
+        title = "Appointment API",
         version = "1.0",
-        description = "API REST para gestión de estacionamiento"
+        description = "API REST para gestión de citas"
     ),
     security = @SecurityRequirement(name = "bearerAuth")
 )
