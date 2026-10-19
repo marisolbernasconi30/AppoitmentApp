@@ -4,7 +4,6 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
-import java.time.Duration;
 import com.appointment.example.dto.TurnoDTO;
 import com.appointment.example.entity.Especialista;
 import com.appointment.example.entity.Turno;
@@ -152,33 +151,24 @@ if (existe) {
         return turnoRepository.save(turno);
 }
 
-  public List<Turno> getTurnosDisponibles(Long especialistaId) {
-       
-        Especialista especialista = especialistaRepository.findById(especialistaId)
-                .orElseThrow(() -> new RuntimeException("Especialista no encontrado"));
+public List<Turno> getTurnosDisponibles(Long especialistaId,
+                                        LocalDateTime fechaInicial,
+                                        LocalDateTime fechaFinal) {
 
-        // Obtener todos los turnos del especialista
-        List<Turno> turnosEspecialista = turnoRepository.findByEspecialistaEspecialistaId(especialistaId);
-        
-        if (fechaFinal.isBefore(fechaInicial)) {
-            throw new IllegalArgumentException("La fecha de salida no puede ser menor a la de ingreso.");
-        }
-        
+    especialistaRepository.findById(especialistaId)
+            .orElseThrow(() -> new RuntimeException("Especialista no encontrado"));
 
-         // 2. Calcular la duración exacta
-        Duration duration = Duration.between(fechaInicial, fechaFinal);
-        Long totalMinutes = duration.toMinutes();
+    if (fechaFinal.isBefore(fechaInicial)) {
+        throw new IllegalArgumentException("La fecha final no puede ser anterior a la inicial.");
+    }
 
-
-        // Filtrar los turnos activos
-        List<Turno> turnosDisponibles = turnosEspecialista.stream()
-                .filter(Turno::isActive)
-                .toList();
-        
-        return turnosDisponibles;
-
-
-  }
+    return turnoRepository.findByEspecialistaEspecialistaId(especialistaId)
+            .stream()
+            .filter(Turno::isActive)
+            .filter(t -> !t.getFechaInicial().isBefore(fechaInicial)
+                      && !t.getFechaFinal().isAfter(fechaFinal))
+            .toList();
+}
 
 
 

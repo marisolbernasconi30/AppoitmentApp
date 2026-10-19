@@ -1,4 +1,4 @@
-package com.example.demo.config.login;
+package com.appointment.example.config.login;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -7,7 +7,7 @@ import org.springframework.security.authentication.dao.DaoAuthenticationProvider
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
-import com.example.demo.repository.login.UserRepository;
+import com.appointment.example.repository.login.UsuarioRepository;
 
 import lombok.RequiredArgsConstructor;
 
@@ -20,10 +20,9 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 @RequiredArgsConstructor
 
 public class ApplicationConfig {
-
-    private final UserRepository userRepository;
-
-
+    
+    private final UsuarioRepository userRepository;
+    
     @Bean
     public AuthenticationManager authenticationManager(AuthenticationConfiguration config) throws Exception {
         return config.getAuthenticationManager(); //esto es solo un ejemplo, en una aplicación real se debería implementar la lógica de autenticación
@@ -33,11 +32,11 @@ public class ApplicationConfig {
     public AuthenticationProvider authenticationProvider() {
         // 1. Instancia la clase concreta (sin null en el constructor)
         DaoAuthenticationProvider authProvider = new DaoAuthenticationProvider(userDetailsService());
-
+        
         // 2. Ahora sí debería reconocer los métodos setter
         //authProvider.setUserDetailsService();
         authProvider.setPasswordEncoder(passwordEncoder());
-
+        
         return authProvider;
     }
 
